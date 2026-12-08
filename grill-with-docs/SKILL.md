@@ -17,19 +17,6 @@ Work the tree in **rounds**. Repeat until nothing is left open:
 4. **Ask the whole frontier in one round — only after all research has reported.** Number each question and give your recommended answer. Before sending, self-check the round: is any lookup still in flight? If so, the round is not ready — wait for it, because its result may answer or reshape a question. Then check every question: does it reference another question's number, or become moot under some answer to another question in this round? If yes, delete it — it goes to a later round.
 5. **Wait for the user's answers.** Each answer reshapes the tree — settled decisions push the frontier outward and unblock the questions you held back.
 
-A round looks like this:
-
-> 1. Should failed deliveries be retried? (Recommended: yes — the consumer is idempotent.)
-> 2. Where should delivery status live? (Recommended: the `deliveries` table — it already tracks attempts.)
-
-Never like this:
-
-> 3. [conditional on 1 = yes] How many retry attempts?
-
-Question 3 depends on question 1, so it waits for the next round.
-
-Equally broken is the partial round: "While I look into the codebase, here are the questions that don't depend on it…" — never do this. A round reaches the user only when every lookup has reported; facts in hand first, then all questions at once.
-
 ## When the loop ends
 
 The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.

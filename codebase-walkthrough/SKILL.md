@@ -35,31 +35,7 @@ From here every step is scoped to the change: discovery maps what changed, walkt
 
 ## Step 2 — Discover Structure
 
-Scan silently.
-
-Whole codebase — for example:
-
-```bash
-# Run internally — summarize results, don't paste them
-ls -1
-cat README* 2>/dev/null | head -60
-cat package.json go.mod Cargo.toml pyproject.toml 2>/dev/null | head -40
-find . -type d \( -name node_modules -o -name .git -o -name target \
-  -o -name dist -o -name __pycache__ -o -name vendor \) \
-  -prune -o -type d -print | head -60
-```
-
-From a base — scan the change instead:
-
-```bash
-# Run internally — summarize results, don't paste them
-git log <base>..HEAD --oneline            # every commit since the base, merges included
-git diff <base>...HEAD --stat             # where the churn landed
-git diff <base>...HEAD --name-status -M   # adds, deletes, and renames — not just edits
-git status --short                        # uncommitted and untracked work
-```
-
-Summarize what you find.
+Scan silently and summarize what you find.
 
 Whole codebase:
 
@@ -144,7 +120,7 @@ When they pick something, return to Step 3.
 4. Point to where X is called and what it calls
 
 ### User asks "why was X changed?" (from a base)
-1. Find the commits touching it: `git log <base>..HEAD --oneline -- <path>`
+1. Find the commits touching it
 2. Read the messages and the diff; show the essential hunk
 3. Explain the motivation the evidence supports — and say plainly when it isn't recoverable. Record that as an open question rather than guessing.
 
